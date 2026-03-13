@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+# Sample student marks dataset
+data = {
+    "Marks": [35, 40, 45, 50, 55, 60, 65, 70, 80, 90]
+}
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Apply K-Means
+kmeans = KMeans(n_clusters=3, random_state=42)
+
+# Fit model
+df["Cluster"] = kmeans.fit_predict(df[["Marks"]])
+
+print(df)
+
+# Plot clusters
+plt.scatter(df["Marks"], [1]*len(df), c=df["Cluster"], cmap="rainbow")
+plt.xlabel("Marks")
+plt.title("Student Marks Clustering using K-Means")
+plt.show()
